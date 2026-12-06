@@ -5,8 +5,8 @@
 ```bash
 python3 fig3.py        # рисунок дерева разбиений  -> tree.png
 python3 content.py     # текст, таблицы, формулы   -> blocks.json
-python3 render_docx.py # Word-версия               -> ../ЛР2_гамильтонов_контур.docx
-python3 render_pdf.py  # PDF-версия                -> ../ЛР2_гамильтонов_контур.pdf
+python3 render_docx.py # Word-версия               -> ../LR2_gamiltonov_kontur.docx
+python3 render_pdf.py  # PDF-версия                -> ../LR2_gamiltonov_kontur.pdf
 ```
 
 * `tree.json` — дерево разбиений, посчитанное алгоритмом Литтла (24 подзадачи: матрицы, оценки q̂, Δ(i,j), дуги);

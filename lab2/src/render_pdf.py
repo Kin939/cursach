@@ -17,7 +17,7 @@ from reportlab.pdfbase.pdfmetrics import registerFontFamily
 registerFontFamily('Serif', normal='Serif', bold='Serif-Bold', italic='Serif', boldItalic='Serif-Bold')
 
 blocks=json.load(open(os.path.join(HERE,'blocks.json')))
-OUT=os.path.join(HERE,'..','ЛР2_гамильтонов_контур.pdf')
+OUT=os.path.join(HERE,'..','LR2_gamiltonov_kontur.pdf')
 os.makedirs(os.path.dirname(OUT),exist_ok=True)
 
 body=ParagraphStyle('body',fontName='Serif',fontSize=13.2,leading=20.5,alignment=TA_JUSTIFY,
@@ -127,9 +127,10 @@ for b in blocks:
     elif k=='img':
         path,w_,c=b[1],b[2],b[3]
         from PIL import Image as PILImage
-        iw,ih=PILImage.open(path).size
+        fpath=path if os.path.isabs(path) else os.path.join(HERE,path)
+        iw,ih=PILImage.open(fpath).size
         width=w_*cm; height=width*ih/iw
-        img=Image(path,width=width,height=height)
+        img=Image(fpath,width=width,height=height)
         story.append(KeepTogether([img,Paragraph(rich(c),ParagraphStyle('ic',parent=cap,alignment=TA_CENTER))]))
         story.append(Spacer(1,8))
 

@@ -10,7 +10,7 @@ from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
 blocks=json.load(open(os.path.join(HERE,'blocks.json')))
-OUT=os.path.join(HERE,'..','ЛР2_гамильтонов_контур.docx')
+OUT=os.path.join(HERE,'..','LR2_gamiltonov_kontur.docx')
 os.makedirs(os.path.dirname(OUT),exist_ok=True)
 
 doc=Document()
